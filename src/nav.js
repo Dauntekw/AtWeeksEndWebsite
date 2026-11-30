@@ -1,5 +1,6 @@
 var prevWidth = window.innerWidth;
 var prevIndex = 0;
+var currentDisplay = ""
 function toggleNav() {
   var x = document.getElementById("nav");
   if (x.className === "nav") {
@@ -16,29 +17,37 @@ function grabHTML(text) {
 }
 
 function selectDisplay(display) {
-  if (document.getElementsByClassName("content_Primary")[0].children[0].id == display) {
+  if (display == currentDisplay)
     return;
+  var oldContent = undefined;
+  if (currentDisplay != "") {
+    oldContent = document.querySelector(".content_Primary div#" + currentDisplay);
   }
-  fetch('./pages/' + display + '.html').then(function(response) {
-    if (response.ok) {
-      return response.text();
-    }
-    throw response
-  }).then(function (text) {
-    const parent = document.querySelector(".content_Primary");
-    let html = grabHTML(text);
-    var old = parent.querySelectorAll('div')
-    var newContent = html.querySelectorAll('div');
-    //parent.replaceChildren(...newContent);
-    fadeReplace(parent, newContent);
-  });
+  currentDisplay = display;
+  var newContent = document.querySelector(".content_Primary div#" + display);
+  var parent = document.querySelector(".content_Primary");
+  fadeReplace(parent, newContent, oldContent);
 }
 
-function fadeReplace(parent, newContent) {
+function hideAll() {
+  var nodes = document.querySelectorAll(".content_Primary div");
+  var elements = Array.from(nodes);
+  for (var i = 0; i < elements.length; i++) {
+    elements[i].style.height = 0;
+    elements[i].style.display = 'none';
+  }
+}
+
+function fadeReplace(parent, newContent, oldContent = undefined) {
   var speed = 0.25 * 1000;
   parent.style.opacity = 0;
   setTimeout((function() {
-    parent.replaceChildren(...newContent);
+    if (oldContent) {
+      oldContent.style.height = 0;
+      oldContent.style.display = 'none';
+    }
+    newContent.style.height = "100%";
+    newContent.style.display = "flex"
     parent.style.opacity = 255;
   }), speed);
 }

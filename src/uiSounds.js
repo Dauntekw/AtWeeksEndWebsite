@@ -1,5 +1,6 @@
 var mainVolume = 0;
 var soundChannels = {};
+var soundEnabled = false;
 
 function updateVolume() {
   mainVolume = getVolume()
@@ -18,16 +19,25 @@ function setVolume(val) {
 }
 
 function playUIMove() {
+  if (!soundEnabled) {
+    return;
+  }
   document.getElementById("uiMove").load();
   document.getElementById("uiMove").play();
 }
 
 function playUIConfirm() {
+  if (!soundEnabled) {
+    return;
+  }
   document.getElementById("uiConfirm").load();
   document.getElementById("uiConfirm").play();
 }
 
 function playUICancel() {
+  if (!soundEnabled) {
+    return;
+  }
   document.getElementById("uiCancel").load();
   document.getElementById("uiCancel").play();
 }
