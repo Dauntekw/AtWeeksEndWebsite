@@ -48,14 +48,14 @@
             </div>
           </div>
           <div class="volume_slider">
-            <a class="musicToggle">
-              <i class="fa fa-music"></i>
+            <a class="musicToggle" onclick="toggleSounds(); playUIConfirm()" onmouseover="playUIMove()">
+              <i class="fa fa-music" id="enableButton"></i>
+              <i class="fa fa-close" id="disableButton" style="display: none;"></i>
             </a>
-            <a class="musicToggle">
-              <i class="fa fa-close" style="display: none;"></i>
-            </a>
-            <p id="volumeText"><i>Volume</i></p>
-            <input type="range" min="0" max="100" value="0" class="slider" id="audioVolume" oninput="updateVolume()">
+            <div class="slider_Container" id="sliderContainer" style="content-visibility: hidden;">
+              <p id="volumeText"><i>Volume</i></p>
+              <input type="range" min="0" max="100" value="0" class="slider" id="audioVolume" oninput="updateVolume()">
+            </div>
           </div>
         </div>
         <div class="nav_Mobile">
